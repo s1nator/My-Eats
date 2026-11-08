@@ -19,20 +19,28 @@ except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
     raise SystemExit(f"Demo backend unavailable: {error}")
 
 
-def request(path, data=None, fault=None):
+def request(path, data=None, fault=None, *, timeout=3, required=False):
     headers = {"Content-Type": "application/json"}
     if fault:
         headers["X-Demo-Fault"] = fault
     req = Request(base + path, data=json.dumps(data).encode() if data is not None else None,
                   headers=headers)
     try:
-        with urlopen(req, timeout=3) as response:
+        with urlopen(req, timeout=timeout) as response:
             return json.load(response)
-    except (HTTPError, URLError, TimeoutError, ConnectionError):
+    except HTTPError as error:
+        if required:
+            detail = error.read().decode("utf-8", errors="replace")[:1000]
+            raise SystemExit(f"Cannot prepare demo: {req.method} {path}: HTTP {error.code}: {detail}") from error
+        return None
+    except (URLError, TimeoutError, ConnectionError) as error:
+        if required:
+            raise SystemExit(f"Cannot prepare demo: {req.method} {path}: {type(error).__name__}: {error}") from error
         return None
 
 
-item = request("/menu", {"title": "SLO demo", "price": "100.00", "category": "demo"})
+item = request("/menu", {"title": "SLO demo", "price": "100.00", "category": "demo"},
+               timeout=15, required=True)
 if not item:
     raise SystemExit("Backend/DB unavailable: cannot create demo menu item")
 order = {"customer_name": "SLO demo", "customer_phone": "demo",

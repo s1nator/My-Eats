@@ -225,3 +225,6 @@ __marimo__/
 .streamlit/secrets.toml
 frontend/node_modules/
 frontend/dist/
+
+# Telegram bot token
+/monitoring/telegram_bot_token

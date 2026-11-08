@@ -34,5 +34,31 @@ services:
     ports:
       - '127.0.0.1:8428:8428'
     restart: unless-stopped
+
+  vmalert:
+    image: victoriametrics/vmalert:v1.102.1
+    command:
+        - '-rule=/etc/vmalert/alerts.yaml'
+        - '-datasource.url=http://victoriametrics:8428'
+        - '-notifier.url=http://alertmanager:9093'
+    volumes:
+        - ./monitoring/alerts.yaml:/etc/vmalert/alerts.yaml:ro
+    ports:
+        - '127.0.0.1:8880:8880'
+    depends_on:
+        - victoriametrics
+        - alertmanager
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yaml'
+    volumes:
+      - ./monitoring/alertmanager.yaml:/etc/alertmanager/alertmanager.yaml:ro
+      - ./monitoring/telegram_bot_token:/run/secrets/telegram_bot_token:ro
+    ports:
+      - '127.0.0.1:9093:9093'
+    restart: unless-stopped
 volumes:
   slo_metrics:

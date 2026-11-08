@@ -1,0 +1,22 @@
+route:
+  receiver: telegram
+  group_by: ['alertname']
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+  - name: telegram
+    telegram_configs:
+      - bot_token_file: /run/secrets/telegram_bot_token
+        chat_id: 1250376367
+        send_resolved: true
+        parse_mode: ""
+        message: |
+          Статус: {{ .Status }}
+          {{ range .Alerts }}
+          Алерт: {{ .Labels.alertname }}
+          Важность: {{ .Labels.severity }}
+          {{ .Annotations.summary }}
+          {{ .Annotations.description }}
+          {{ end }}
