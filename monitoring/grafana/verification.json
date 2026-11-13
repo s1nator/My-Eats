@@ -1,0 +1,728 @@
+{
+  "checked_at_utc": "2026-11-13T17:31:45.227068+00:00",
+  "queries": [
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "Backend — доступные реплики",
+      "expr": "sum(up{app=\"backend-1\",namespace=\"default\"})",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "2"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "API — RPS",
+      "expr": "sum(rate(http_requests_total{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m]))",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "2.3666666666666667"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "API — HTTP 5xx, %",
+      "expr": "100 * (sum(rate(http_requests_total{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\",status=~\"5..\"}[1m])) or (0 * sum(rate(http_requests_total{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m])))) / sum(rate(http_requests_total{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m]))",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "SLA пробера — выбранный период",
+      "expr": "100 * avg_over_time(my_eats_probe_success{app=\"slo-prober\",namespace=\"default\"}[15m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "100"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "RED / Traffic — RPS по маршрутам",
+      "expr": "sum by(handler)(rate(http_requests_total{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m]))",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "2.3666666666666667"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "RED / Errors — ответы по статусам",
+      "expr": "sum by(status)(rate(http_requests_total{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m]))",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "2.3666666666666667"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "RED / Duration — p50, p95, p99",
+      "expr": "histogram_quantile(0.5,sum by(le)(rate(http_request_duration_seconds_bucket{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m])))",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0.06283185840707965"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "RED / Duration — p50, p95, p99",
+      "expr": "histogram_quantile(0.95,sum by(le)(rate(http_request_duration_seconds_bucket{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m])))",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0.4808695652173913"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "RED / Duration — p50, p95, p99",
+      "expr": "histogram_quantile(0.99,sum by(le)(rate(http_request_duration_seconds_bucket{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m])))",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "1"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "Golden Signals — частота HTTP 5xx",
+      "expr": "(sum(rate(http_requests_total{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\",status=~\"5..\"}[1m])) or (0 * sum(rate(http_requests_total{app=\"backend-1\",namespace=\"default\",handler=~\"/api/v1/.*\"}[1m]))))",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "Пробер — HTTP 200 и корректный JSON",
+      "expr": "my_eats_probe_success{app=\"slo-prober\",namespace=\"default\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "1"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "SLA — полнота данных за выбранный период",
+      "expr": "clamp_max(100 * sum(count_over_time(my_eats_probe_success{app=\"slo-prober\",namespace=\"default\"}[15m])) / (900 / 15), 100)",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "21.666666666666668"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "USE / CPU — ядра по репликам",
+      "expr": "rate(process_cpu_seconds_total{app=\"backend-1\",namespace=\"default\"}[1m])",
+      "status": "success",
+      "series": 2,
+      "values": [
+        "0.045166666666666654",
+        "0.037833333333333295"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "USE / Memory — RSS по репликам",
+      "expr": "process_resident_memory_bytes{app=\"backend-1\",namespace=\"default\"}",
+      "status": "success",
+      "series": 2,
+      "values": [
+        "70131712",
+        "65875968"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "USE / Saturation — занятость FD",
+      "expr": "100 * process_open_fds{app=\"backend-1\",namespace=\"default\"} / process_max_fds{app=\"backend-1\",namespace=\"default\"}",
+      "status": "success",
+      "series": 2,
+      "values": [
+        "0.00171661376953125",
+        "0.00171661376953125"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "Python — сборки GC по поколениям",
+      "expr": "sum by(generation)(rate(python_gc_collections_total{app=\"backend-1\",namespace=\"default\"}[1m]))",
+      "status": "success",
+      "series": 3,
+      "values": [
+        "0.03333333333333333",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "Python — несобираемые объекты GC",
+      "expr": "sum by(generation)(increase(python_gc_objects_uncollectable_total{app=\"backend-1\",namespace=\"default\"}[15m]))",
+      "status": "success",
+      "series": 3,
+      "values": [
+        "0",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "my-eats-dashboard.json",
+      "panel": "Runtime — uptime по репликам",
+      "expr": "time() - process_start_time_seconds{app=\"backend-1\",namespace=\"default\"}",
+      "status": "success",
+      "series": 2,
+      "values": [
+        "3725.1900000572205",
+        "3725.109999895096"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Version",
+      "expr": "pg_static{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "1"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "PostgreSQL UP",
+      "expr": "pg_up{namespace=\"default\",instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "1"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Current fetch data",
+      "expr": "SUM(pg_stat_database_tup_fetched{datname=~\".*\", instance=~\"10.244.0.5:9187\"})",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "1497709"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Current insert data",
+      "expr": "SUM(pg_stat_database_tup_inserted{datname=~\".*\", instance=~\"10.244.0.5:9187\"})",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "18044"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Current update data",
+      "expr": "SUM(pg_stat_database_tup_updated{datname=~\".*\", instance=~\"10.244.0.5:9187\"})",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "769"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Max Connections",
+      "expr": "pg_settings_max_connections{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "100"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Exporter CPU (cores)",
+      "expr": "rate(process_cpu_seconds_total{app=\"postgres-exporter\",instance=\"10.244.0.5:9187\"}[1m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0.005333333333333338"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Exporter Memory",
+      "expr": "process_resident_memory_bytes{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "12001280"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Exporter Memory",
+      "expr": "process_virtual_memory_bytes{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "1268342784"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Exporter Open File Descriptors",
+      "expr": "process_open_fds{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "8"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Shared Buffers",
+      "expr": "pg_settings_shared_buffers_bytes{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "134217728"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Effective Cache",
+      "expr": "pg_settings_effective_cache_size_bytes{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "4294967296"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Maintenance Work Mem",
+      "expr": "pg_settings_maintenance_work_mem_bytes{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "67108864"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Work Mem",
+      "expr": "pg_settings_work_mem_bytes{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "4194304"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Max WAL Size",
+      "expr": "pg_settings_max_wal_size_bytes{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "1073741824"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Random Page Cost",
+      "expr": "pg_settings_random_page_cost{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "4"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Seq Page Cost",
+      "expr": "pg_settings_seq_page_cost{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "1"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Max Worker Processes",
+      "expr": "pg_settings_max_worker_processes{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "8"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Max Parallel Workers",
+      "expr": "pg_settings_max_parallel_workers{instance=\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "8"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Active sessions",
+      "expr": "pg_stat_activity_count{datname=~\".*\", instance=~\"10.244.0.5:9187\", state=\"active\"}",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Transactions",
+      "expr": "irate(pg_stat_database_xact_commit{instance=\"10.244.0.5:9187\", datname=~\".*\"}[1m])",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "0.13333333333333333",
+        "2.066666666666667",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Transactions",
+      "expr": "irate(pg_stat_database_xact_rollback{instance=\"10.244.0.5:9187\", datname=~\".*\"}[1m])",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "0",
+        "4.933333333333334",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Update data",
+      "expr": "pg_stat_database_tup_updated{datname=~\".*\", instance=~\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "754",
+        "15",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Fetch data (SELECT)",
+      "expr": "pg_stat_database_tup_fetched{datname=~\".*\", instance=~\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "54076",
+        "1416944",
+        "0",
+        "26689"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Insert data",
+      "expr": "pg_stat_database_tup_inserted{datname=~\".*\", instance=~\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "17810",
+        "234",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Lock tables",
+      "expr": "pg_locks_count{datname=~\".*\", instance=~\"10.244.0.5:9187\", mode=~\".*\"}",
+      "status": "success",
+      "series": 36,
+      "values": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Return data",
+      "expr": "pg_stat_database_tup_returned{datname=~\".*\", instance=~\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "1355565",
+        "5642745",
+        "0",
+        "1275024"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Idle sessions",
+      "expr": "pg_stat_activity_count{datname=~\".*\", instance=~\"10.244.0.5:9187\", state=~\"idle|idle in transaction|idle in transaction (aborted)\"}",
+      "status": "success",
+      "series": 8,
+      "values": [
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Delete data",
+      "expr": "pg_stat_database_tup_deleted{datname=~\".*\", instance=~\"10.244.0.5:9187\"}",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "34",
+        "0",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Cache Hit Rate",
+      "expr": "pg_stat_database_blks_hit{instance=\"10.244.0.5:9187\", datname=~\".*\"} / (pg_stat_database_blks_read{instance=\"10.244.0.5:9187\", datname=~\".*\"} + pg_stat_database_blks_hit{instance=\"10.244.0.5:9187\", datname=~\".*\"})",
+      "status": "success",
+      "series": 3,
+      "values": [
+        "0.9937467727188748",
+        "0.9991874249646837",
+        "0.9943176052765094"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Buffers (bgwriter)",
+      "expr": "irate(pg_stat_bgwriter_buffers_backend_total{instance=\"10.244.0.5:9187\"}[1m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Buffers (bgwriter)",
+      "expr": "irate(pg_stat_bgwriter_buffers_alloc_total{instance=\"10.244.0.5:9187\"}[1m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Buffers (bgwriter)",
+      "expr": "irate(pg_stat_bgwriter_buffers_backend_fsync_total{instance=\"10.244.0.5:9187\"}[1m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Buffers (bgwriter)",
+      "expr": "irate(pg_stat_bgwriter_buffers_checkpoint_total{instance=\"10.244.0.5:9187\"}[1m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Buffers (bgwriter)",
+      "expr": "irate(pg_stat_bgwriter_buffers_clean_total{instance=\"10.244.0.5:9187\"}[1m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Conflicts/Deadlocks",
+      "expr": "irate(pg_stat_database_conflicts{instance=\"10.244.0.5:9187\", datname=~\".*\"}[1m])",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Conflicts/Deadlocks",
+      "expr": "irate(pg_stat_database_deadlocks{instance=\"10.244.0.5:9187\", datname=~\".*\"}[1m])",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Temp File (Bytes)",
+      "expr": "irate(pg_stat_database_temp_bytes{instance=\"10.244.0.5:9187\", datname=~\".*\"}[1m])",
+      "status": "success",
+      "series": 4,
+      "values": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Checkpoint Stats",
+      "expr": "irate(pg_stat_bgwriter_checkpoint_write_time_total{instance=\"10.244.0.5:9187\"}[1m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    },
+    {
+      "dashboard": "postgresql-dashboard.json",
+      "panel": "Checkpoint Stats",
+      "expr": "irate(pg_stat_bgwriter_checkpoint_sync_time_total{instance=\"10.244.0.5:9187\"}[1m])",
+      "status": "success",
+      "series": 1,
+      "values": [
+        "0"
+      ],
+      "finite": true
+    }
+  ]
+}

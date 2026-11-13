@@ -1,0 +1,74 @@
+{
+  "probe_success": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "my_eats_probe_success",
+            "app": "slo-prober",
+            "instance": "10.244.0.14:8001",
+            "job": "kubernetes-pods",
+            "namespace": "default",
+            "pod": "slo-prober-8596b885f4-ss89k",
+            "pod_template_hash": "8596b885f4"
+          },
+          "value": [
+            1794591554,
+            "1"
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "seriesFetched": "1",
+      "executionTimeMsec": 5143
+    }
+  },
+  "sla_15m": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "app": "slo-prober",
+            "instance": "10.244.0.14:8001",
+            "job": "kubernetes-pods",
+            "namespace": "default",
+            "pod": "slo-prober-8596b885f4-ss89k",
+            "pod_template_hash": "8596b885f4"
+          },
+          "value": [
+            1794591562,
+            "97.77777777777777"
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "seriesFetched": "1",
+      "executionTimeMsec": 1681
+    }
+  },
+  "failed_samples_15m": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1794591564,
+            "1"
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "seriesFetched": "2",
+      "executionTimeMsec": 440
+    }
+  }
+}
