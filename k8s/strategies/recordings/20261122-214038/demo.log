@@ -1,0 +1,69 @@
+
+deployment "backend-deployment" successfully rolled out
+headers={} responses={'1.0.0': 12}
+Frontend: 200 text/html
+PostgreSQL menu items: 6
+ROLLING | two replicas, maxUnavailable=0, maxSurge=1
+deployment.apps/backend-deployment image updated
+my-eats-backend:1.0.0   2
+my-eats-backend:2.0.0   <none>  gateway: {'1.0.0': 8}
+my-eats-backend:1.0.0   2
+my-eats-backend:2.0.0   <none>  gateway: {'1.0.0': 8}
+my-eats-backend:1.0.0   2
+my-eats-backend:2.0.0   <none>  gateway: {'1.0.0': 8}
+my-eats-backend:1.0.0   2
+my-eats-backend:2.0.0   1  gateway: {'1.0.0': 6, '2.0.0': 2}
+my-eats-backend:1.0.0   2
+my-eats-backend:2.0.0   1  gateway: {'1.0.0': 4, '2.0.0': 4}
+my-eats-backend:1.0.0   2
+my-eats-backend:2.0.0   1  gateway: {'1.0.0': 6, '2.0.0': 2}
+my-eats-backend:1.0.0   1
+my-eats-backend:2.0.0   1  gateway: {'2.0.0': 3, '1.0.0': 5}
+my-eats-backend:1.0.0   1
+my-eats-backend:2.0.0   1  gateway: {'1.0.0': 5, '2.0.0': 3}
+my-eats-backend:1.0.0   1
+my-eats-backend:2.0.0   1  gateway: {'1.0.0': 3, '2.0.0': 5}
+my-eats-backend:1.0.0   1
+my-eats-backend:2.0.0   1  gateway: {'1.0.0': 6, '2.0.0': 2}
+my-eats-backend:1.0.0   1
+my-eats-backend:2.0.0   2  gateway: {'2.0.0': 8}
+my-eats-backend:1.0.0   1
+my-eats-backend:2.0.0   2  gateway: {'2.0.0': 6, '1.0.0': 2}
+my-eats-backend:1.0.0   1
+my-eats-backend:2.0.0   2  gateway: {'1.0.0': 2, '2.0.0': 6}
+deployment "backend-deployment" successfully rolled out
+headers={} responses={'2.0.0': 12}
+deployment.apps/backend-deployment image updated
+Waiting for deployment spec update to be observed...
+Waiting for deployment "backend-deployment" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "backend-deployment" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend-deployment" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend-deployment" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend-deployment" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend-deployment" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend-deployment" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend-deployment" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend-deployment" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend-deployment" rollout to finish: 1 old replicas are pending termination...
+deployment "backend-deployment" successfully rolled out
+BLUE/GREEN | switch and rollback
+target backend-service
+headers={} responses={'1.0.0': 12}
+target backend-green
+headers={} responses={'2.0.0': 12}
+target backend-service
+headers={} responses={'1.0.0': 12}
+CANARY | weighted requests
+weights 90/10, 300 requests: {'1.0.0': 270, '2.0.0': 30}
+weights 50/50, 300 requests: {'1.0.0': 151, '2.0.0': 149}
+headers={} responses={'2.0.0': 12}
+weights 0/100, 300 requests: {'2.0.0': 300}
+A/B | X-Audience: beta
+headers={} responses={'1.0.0': 12}
+headers={'X-Audience': 'beta'} responses={'2.0.0': 12}
+SHADOW | mirror GET /api/version, compare pod access logs
+client {'version': '1.0.0', 'pod': 'backend-deployment-7788558c9-bfzgc'} trace 7092c5822e12
+[pod/backend-deployment-7788558c9-bfzgc/backend-1] {"timestamp": "2026-11-22T16:42:05.152Z", "level": "INFO", "message": "10.244.0.23:48426 - \"GET /api/version?trace=7092c5822e12 HTTP/1.1\" 200", "service.name": "my-eats-backend", "service.version": "1.0.0", "service.environment": "production", "service.hostname": "backend-deployment-7788558c9-bfzgc", "service.process_id": 7}
+[pod/backend-green-5545bb648d-mknmn/backend-green] {"timestamp": "2026-11-22T16:42:05.152Z", "level": "INFO", "message": "10.244.0.23:48832 - \"GET /api/version?trace=7092c5822e12 HTTP/1.1\" 200", "service.name": "my-eats-backend", "service.version": "2.0.0", "service.environment": "production", "service.hostname": "backend-green-5545bb648d-mknmn", "service.process_id": 7}
+
+deployment "backend-deployment" successfully rolled out

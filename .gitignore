@@ -228,3 +228,4 @@ frontend/dist/
 
 # Telegram bot token
 /monitoring/telegram_bot_token
+!/k8s/strategies/recordings/*/demo.log

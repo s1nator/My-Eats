@@ -28,7 +28,7 @@ spec:
 
       containers:
       - name: backend-migration
-        image: my-eats-backend
+        image: my-eats-backend:1.0.0
         imagePullPolicy: IfNotPresent
         command: ["/bin/sh", "-c"]
         args:

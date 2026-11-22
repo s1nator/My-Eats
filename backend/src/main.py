@@ -12,12 +12,17 @@ from pythonjsonlogger.json import JsonFormatter
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from starlette.routing import Match
 
 from src.api.v1.menu import router as menu_router
 from src.api.v1.orders import router as orders_router
 from src.core.config import settings
 from src.core.database import engine
+
+
+APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
 
 
 class StructuredLogFilter(logging.Filter):
@@ -27,7 +32,7 @@ class StructuredLogFilter(logging.Filter):
         ).replace("+00:00", "Z")
         record.level = record.levelname
         record.service_name = "my-eats-backend"
-        record.service_version = "1.0.0"
+        record.service_version = APP_VERSION
         record.service_environment = os.getenv("ENVIRONMENT", "production")
         record.service_hostname = socket.gethostname()
         record.service_process_id = os.getpid()
@@ -80,7 +85,7 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
 
 app = FastAPI(
     title="My Eats API",
-    version="1.0.0",
+    version=APP_VERSION,
     lifespan=lifespan,
 )
 
@@ -91,6 +96,21 @@ app.include_router(orders_router, prefix="/api/v1")
 @app.get("/health", tags=["Health"])
 async def health_check() -> dict[str, str]:
     return {"status": "ok", **({"mode": "slo-demo"} if SLO_DEMO_ENABLED else {})}
+
+
+@app.get("/ready", tags=["Health"])
+async def readiness():
+    try:
+        async with asyncio.timeout(2), engine.connect() as connection:
+            await connection.execute(text("SELECT 1"))
+    except (TimeoutError, SQLAlchemyError, OSError):
+        return JSONResponse({"status": "unavailable"}, status_code=503)
+    return {"status": "ready"}
+
+
+@app.get("/api/version", tags=["Health"])
+async def version() -> dict[str, str]:
+    return {"version": APP_VERSION, "pod": socket.gethostname()}
 
 
 # Fault injection is registered only in explicitly opted-in development processes.
@@ -112,4 +132,4 @@ if SLO_DEMO_ENABLED:
         return await call_next(request)
 
 
-Instrumentator(excluded_handlers=["/metrics", "/health"]).instrument(app).expose(app)
+Instrumentator(excluded_handlers=["/metrics", "/health", "/ready"]).instrument(app).expose(app)

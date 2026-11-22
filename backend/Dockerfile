@@ -12,6 +12,9 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 COPY . .
 
+ARG APP_VERSION=1.0.0
+ENV APP_VERSION=$APP_VERSION
+
 EXPOSE 8000
 
 CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
