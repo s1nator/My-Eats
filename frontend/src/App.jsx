@@ -33,7 +33,16 @@ function formatDate(value) {
   }).format(new Date(value));
 }
 
+const demo = import.meta.env.VITE_SERVERLESS === "true";
+
 function App() {
+  const [backend, setBackend] = useState("подключение…");
+  useEffect(() => {
+    const update = (event) => setBackend(event.detail);
+    window.addEventListener("backend-version", update);
+    return () => window.removeEventListener("backend-version", update);
+  }, []);
+
   const [menu, setMenu] = useState([]);
   const [categories, setCategories] = useState([]);
   const [category, setCategory] = useState("");
@@ -159,7 +168,7 @@ function App() {
 
     try {
       const order = await createOrder({
-        ...form,
+        ...(demo ? {} : form),
         items: cart.map((item) => ({
           menu_item_id: item.id,
           quantity: item.quantity,
@@ -209,6 +218,7 @@ function App() {
         <div>
           <p className="eyebrow">FOOD DELIVERY SERVICE</p>
           <h1>My Eats</h1>
+          {demo && <p>Фронт v{import.meta.env.VITE_VERSION || "1.0.0"} · Бэкенд {backend}</p>}
           <p className="hero-text">Выбирай еду, оформляй заказ и следи за его статусом.</p>
         </div>
         <a className="cart-link" href="#checkout">
@@ -310,6 +320,7 @@ function App() {
           </div>
 
           <form className="order-form" onSubmit={submitOrder}>
+            {demo ? <p>Учебный заказ виден всем. Доставка и оплата отключены.</p> : <>
             <label>
               Имя
               <input
@@ -339,6 +350,7 @@ function App() {
                 value={form.delivery_address}
               />
             </label>
+            </>}
             <button className="checkout-button" disabled={isSubmitting || cart.length === 0} type="submit">
               {isSubmitting ? "Оформляем..." : "Оформить заказ"}
             </button>
@@ -380,8 +392,10 @@ function App() {
                   {statusLabels[order.status]}
                 </span>
               </div>
+              {!demo && <>
               <p className="order-customer">{order.customer_name} · {order.customer_phone}</p>
               <p className="order-address">{order.delivery_address}</p>
+              </>}
               <ul className="order-items">
                 {order.items.map((item) => (
                   <li key={item.id}>Блюдо #{item.menu_item_id} × {item.quantity} — {formatPrice(item.price_at_order)}</li>
@@ -398,7 +412,7 @@ function App() {
                     <option key={orderStatus} value={orderStatus}>{statusLabels[orderStatus]}</option>
                   ))}
                 </select>
-                {order.status !== "CANCELLED" && (
+                {!["CANCELLED", "COMPLETED"].includes(order.status) && (
                   <button className="text-button" onClick={() => cancelExistingOrder(order.id)} type="button">
                     Отменить
                   </button>

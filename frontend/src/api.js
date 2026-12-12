@@ -18,6 +18,8 @@ async function request(path, options = {}) {
     },
     ...options,
   });
+  const version = response.headers.get("X-Backend-Version");
+  if (version) window.dispatchEvent(new CustomEvent("backend-version", { detail: version }));
   const payload = response.status === 204 ? null : await response.json();
 
   if (!response.ok) {
